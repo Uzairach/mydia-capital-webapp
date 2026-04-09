@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSite } from "@/context/SiteContext";
 
@@ -18,7 +18,6 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
@@ -38,31 +37,40 @@ const Header = () => {
   const phone = settings?.phone || "(000) 000-0000";
 
   return (
-    <header 
+    <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? "bg-white/98 backdrop-blur-sm shadow-sm border-b border-gray-100" 
-          : "bg-white border-b border-gray-200"
+        scrolled
+          ? "bg-white/[0.98] backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
+          : "bg-white"
       }`}
       data-testid="main-header"
     >
-      {/* Top bar - contact info */}
-      <div className={`bg-[#006341] text-white transition-all duration-300 ${scrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-auto opacity-100'}`}>
+      {/* Gold accent line */}
+      <div className="h-[2px] bg-gradient-to-r from-[#006341] via-[#B8972F] to-[#006341]"></div>
+
+      {/* Top utility bar */}
+      <div className={`bg-[#00291b] text-white transition-all duration-300 ${scrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-auto opacity-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-2 text-xs">
-            <div className="hidden sm:flex items-center gap-6">
-              <span className="text-white/80">Institutional Financial Advisory</span>
+          <div className="flex justify-between items-center py-2">
+            <div className="hidden sm:flex items-center gap-1">
+              <span className="text-[11px] uppercase tracking-[0.15em] text-white/60 font-medium">
+                Institutional Financial Advisory
+              </span>
             </div>
-            <div className="flex items-center gap-4 ml-auto">
-              <a href={`tel:${phone.replace(/[^0-9]/g, '')}`} className="flex items-center gap-2 text-white/90 hover:text-white transition-colors">
+            <div className="flex items-center gap-6 ml-auto">
+              <a
+                href={`tel:${phone.replace(/[^0-9]/g, '')}`}
+                className="flex items-center gap-2 text-white/80 hover:text-white transition-colors text-[11px] tracking-wide"
+              >
                 <Phone className="h-3 w-3" />
                 <span>{phone}</span>
               </a>
-              <Link 
-                to="/admin/login" 
-                className="text-white/60 hover:text-white/90 transition-colors hidden sm:inline"
+              <span className="text-white/20">|</span>
+              <Link
+                to="/admin/login"
+                className="text-white/40 hover:text-white/70 transition-colors text-[11px] tracking-wide hidden sm:inline"
               >
-                Admin
+                Client Portal
               </Link>
             </div>
           </div>
@@ -71,35 +79,40 @@ const Header = () => {
 
       {/* Main navigation */}
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 lg:h-20">
+        <div className="flex justify-between items-center h-[72px] lg:h-[80px]">
           {/* Logo */}
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="flex items-center group flex-shrink-0"
             data-testid="logo-link"
           >
-            <span className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-semibold tracking-tight text-[#006341] group-hover:text-[#004d33] transition-colors">
-              {companyName}
-            </span>
+            <div className="flex flex-col">
+              <span className="font-heading text-[22px] sm:text-[26px] lg:text-[28px] font-bold tracking-[-0.02em] text-[#006341] group-hover:text-[#004d33] transition-colors leading-none">
+                {companyName}
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.3em] text-[#B8972F] font-semibold mt-0.5 hidden sm:block">
+                Capital Advisory
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center justify-center flex-1 mx-8">
-            <div className="flex items-center space-x-1">
+          <div className="hidden lg:flex items-center justify-center flex-1 mx-12">
+            <div className="flex items-center gap-1">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`px-4 py-2 text-sm font-medium transition-all relative whitespace-nowrap ${
+                  className={`px-4 py-2 text-[13px] font-medium transition-all relative whitespace-nowrap tracking-[0.01em] ${
                     isActive(item.href)
                       ? "text-[#006341]"
-                      : "text-gray-600 hover:text-[#006341]"
+                      : "text-gray-500 hover:text-[#006341]"
                   }`}
                   data-testid={`nav-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   {item.name}
                   {isActive(item.href) && (
-                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#006341]"></span>
+                    <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#006341]"></span>
                   )}
                 </Link>
               ))}
@@ -109,8 +122,8 @@ const Header = () => {
           {/* CTA Button */}
           <div className="hidden lg:flex items-center flex-shrink-0">
             <Link to="/contact">
-              <Button 
-                className="bg-[#006341] hover:bg-[#004d33] text-white px-6 lg:px-8 py-2.5 rounded-none font-medium text-sm tracking-wide transition-all hover:shadow-lg"
+              <Button
+                className="bg-[#006341] hover:bg-[#004d33] text-white px-8 py-3 rounded-none font-medium text-[13px] tracking-[0.04em] uppercase transition-all hover:shadow-[0_4px_16px_rgba(0,99,65,0.3)]"
                 data-testid="header-contact-btn"
               >
                 Contact Us
@@ -135,8 +148,8 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div 
-            className="lg:hidden mobile-menu border-t border-gray-100 py-4 bg-white"
+          <div
+            className="lg:hidden mobile-menu border-t border-gray-100 py-3 bg-white"
             data-testid="mobile-menu"
           >
             <div className="flex flex-col">
@@ -144,7 +157,7 @@ const Header = () => {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`px-4 py-3.5 text-base font-medium border-l-2 transition-all ${
+                  className={`px-4 py-3.5 text-[15px] font-medium border-l-2 transition-all ${
                     isActive(item.href)
                       ? "text-[#006341] bg-[#006341]/5 border-[#006341]"
                       : "text-gray-600 hover:text-[#006341] hover:bg-gray-50 border-transparent"
@@ -157,27 +170,30 @@ const Header = () => {
               ))}
               <div className="px-4 pt-4 mt-2 border-t border-gray-100">
                 <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
-                  <Button 
-                    className="w-full bg-[#006341] hover:bg-[#004d33] text-white py-3.5 rounded-none font-medium"
+                  <Button
+                    className="w-full bg-[#006341] hover:bg-[#004d33] text-white py-3.5 rounded-none font-medium text-sm tracking-wide"
                     data-testid="mobile-contact-btn"
                   >
                     Contact Us
                   </Button>
                 </Link>
               </div>
-              <div className="px-4 pt-3">
-                <Link 
-                  to="/admin/login" 
+              <div className="px-4 pt-3 pb-1">
+                <Link
+                  to="/admin/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm text-gray-500 hover:text-[#006341] transition-colors"
+                  className="text-xs text-gray-400 hover:text-[#006341] transition-colors"
                 >
-                  Admin Login →
+                  Client Portal
                 </Link>
               </div>
             </div>
           </div>
         )}
       </nav>
+
+      {/* Bottom border */}
+      <div className={`h-px transition-all duration-300 ${scrolled ? 'bg-transparent' : 'bg-gray-200'}`}></div>
     </header>
   );
 };

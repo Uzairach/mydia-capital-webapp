@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,6 +9,7 @@
     --mydia-primary: #006341;
     --mydia-primary-hover: #004d33;
     --mydia-primary-light: #007a50;
+    --mydia-primary-deep: #00291b;
     --mydia-secondary: #FFFFFF;
     --mydia-background: #F8F9FA;
     --mydia-surface: #FFFFFF;
@@ -18,7 +19,8 @@
     --mydia-text-muted: #6B7280;
     --mydia-border: #E5E7EB;
     --mydia-border-light: #F3F4F6;
-    --mydia-accent-gold: #C9A227;
+    --mydia-accent-gold: #B8972F;
+    --mydia-accent-gold-light: #D4B14A;
     
     /* Spacing Scale */
     --space-xs: 0.25rem;
@@ -41,16 +43,16 @@ body {
     background-color: var(--mydia-background);
     color: var(--mydia-text-main);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     letter-spacing: -0.01em;
 }
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
 }
 
 .font-heading {
@@ -86,12 +88,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .text-body-lg {
     font-size: 1.125rem;
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 .text-body {
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .text-small {
@@ -165,80 +167,85 @@ html {
     outline-offset: 2px;
 }
 
-/* Button Styles */
+/* ==================== BUTTON SYSTEM ==================== */
 .btn-primary {
     background-color: var(--mydia-primary);
     color: white;
     font-weight: 500;
-    padding: 0.875rem 2rem;
-    transition: all 0.2s ease;
+    padding: 0.875rem 2.25rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     border: none;
+    letter-spacing: 0.01em;
+    position: relative;
 }
 
 .btn-primary:hover {
     background-color: var(--mydia-primary-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 99, 65, 0.25);
+    box-shadow: 0 6px 20px rgba(0, 99, 65, 0.3);
 }
 
 .btn-primary:active {
     transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 99, 65, 0.2);
 }
 
 .btn-outline {
     background-color: transparent;
-    border: 2px solid var(--mydia-primary);
+    border: 1.5px solid var(--mydia-primary);
     color: var(--mydia-primary);
     font-weight: 500;
-    padding: 0.875rem 2rem;
-    transition: all 0.2s ease;
+    padding: 0.875rem 2.25rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.01em;
 }
 
 .btn-outline:hover {
     background-color: var(--mydia-primary);
     color: white;
+    box-shadow: 0 4px 16px rgba(0, 99, 65, 0.2);
 }
 
-/* Card Styles */
+/* ==================== CARD STYLES ==================== */
 .card-institutional {
     background-color: var(--mydia-surface);
     border: 1px solid var(--mydia-border);
-    transition: all 0.25s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card-institutional:hover {
     border-color: var(--mydia-primary);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
 }
 
 /* Service card hover effect */
 .service-card {
-    transition: all 0.3s ease;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .service-card:hover {
     border-color: var(--mydia-primary);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 
-/* Section padding - responsive */
+/* ==================== SECTION PADDING ==================== */
 .section-padding {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
 }
 
 @media (min-width: 768px) {
     .section-padding {
-        padding-top: 6rem;
-        padding-bottom: 6rem;
+        padding-top: 7rem;
+        padding-bottom: 7rem;
     }
 }
 
 @media (min-width: 1024px) {
     .section-padding {
-        padding-top: 8rem;
-        padding-bottom: 8rem;
+        padding-top: 9rem;
+        padding-bottom: 9rem;
     }
 }
 
@@ -272,7 +279,7 @@ input, textarea, select {
     box-shadow: 0 0 0 3px rgba(0, 99, 65, 0.1);
 }
 
-/* Navigation */
+/* ==================== NAVIGATION ==================== */
 .nav-link {
     position: relative;
     font-weight: 500;
@@ -286,16 +293,16 @@ input, textarea, select {
     bottom: -4px;
     left: 0;
     background-color: var(--mydia-primary);
-    transition: width 0.25s ease;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-link:hover::after {
     width: 100%;
 }
 
-/* Hero overlay */
+/* ==================== HERO ==================== */
 .hero-overlay {
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.35) 100%);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.38) 100%);
 }
 
 /* Calculator result highlight */
@@ -303,21 +310,7 @@ input, textarea, select {
     background: linear-gradient(135deg, #006341 0%, #004d33 100%);
 }
 
-/* Process step connector */
-.process-connector {
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 1px;
-    height: 48px;
-    background-color: var(--mydia-border);
-}
-
-/* Smooth transitions */
-.transition-smooth {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
+/* ==================== ANIMATIONS ==================== */
 /* Stats counter animation */
 @keyframes countUp {
     from {
@@ -354,7 +347,7 @@ input, textarea, select {
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(24px);
     }
     to {
         opacity: 1;
@@ -363,18 +356,63 @@ input, textarea, select {
 }
 
 .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
+    animation: fadeInUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Grid patterns */
-.grid-pattern {
-    background-image: 
-        linear-gradient(to right, var(--mydia-border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--mydia-border) 1px, transparent 1px);
-    background-size: 64px 64px;
+/* Staggered entrance */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Gold underline accent */
+.gold-underline {
+    position: relative;
+    display: inline-block;
 }
 
-/* Trust badge styling */
+.gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 48px;
+    height: 2px;
+    background-color: var(--mydia-accent-gold);
+}
+
+/* Section label with left bar */
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: var(--mydia-primary);
+}
+
+.section-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1.5px;
+    background-color: var(--mydia-accent-gold);
+}
+
+/* Divider line */
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--mydia-border), transparent);
+}
+
+.divider-gold {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--mydia-accent-gold), transparent);
+}
+
+/* ==================== TRUST BADGE ==================== */
 .trust-badge {
     display: inline-flex;
     align-items: center;
@@ -389,19 +427,13 @@ input, textarea, select {
     color: var(--mydia-primary);
 }
 
-/* Divider */
-.divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--mydia-border), transparent);
-}
-
 /* Image hover zoom */
 .img-hover-zoom {
     overflow: hidden;
 }
 
 .img-hover-zoom img {
-    transition: transform 0.5s ease;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .img-hover-zoom:hover img {
@@ -465,8 +497,8 @@ input, textarea, select {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -474,8 +506,8 @@ input, textarea, select {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--mydia-border);
-    border-radius: 4px;
+    background: #C8CCD1;
+    border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
