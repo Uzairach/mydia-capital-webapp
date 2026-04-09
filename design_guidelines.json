@@ -1,0 +1,107 @@
+{
+  "theme": "Light Theme",
+  "archetype": "Archetype 1 (Organic & Earthy / Institutional Trust variant)",
+  "colors": {
+    "primary": "#006341",
+    "primary_hover": "#004d33",
+    "secondary": "#FFFFFF",
+    "background": "#F3F4F6",
+    "surface": "#FFFFFF",
+    "surface_alt": "#F8F9FA",
+    "text_main": "#111827",
+    "text_muted": "#4B5563",
+    "border": "#E5E7EB",
+    "accent_gold": "#D4AF37"
+  },
+  "typography": {
+    "heading_font": "Playfair Display",
+    "body_font": "IBM Plex Sans",
+    "logo_instructions": "Text-based logo 'Mydia Capital'. Use Playfair Display, font-semibold or font-black, tracking-tight. No icons. Just pure institutional typography.",
+    "sizes": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-medium text-text_main",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium text-text_main",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium text-text_main",
+      "h4": "text-lg sm:text-xl font-medium text-text_main",
+      "body": "text-base leading-relaxed text-text_muted",
+      "small": "text-sm uppercase tracking-[0.2em] text-text_muted font-semibold"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Institutional minimalism. Large generous white spaces. Structured, cardless aesthetic. Not a startup.",
+    "grid_system": "Swiss Grid with 1px structural borders dividing sections. Avoid floating soft shadows. Use tight, pure optical alignment.",
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "radius": "rounded-none or max rounded-sm for subtle edges. Strictly no heavy rounded corners."
+  },
+  "components": {
+    "buttons": "Square or minimal border radius (rounded-sm). Primary CTA uses deep green bg (#006341). Hover states must darken to #004d33. Text must be white.",
+    "cards": "Cardless or flat surfaces with 1px border (#E5E7EB), no shadow or very subtle shadow-sm. Padding p-8 or p-12.",
+    "navigation": "Solid white background. Sticky top (z-50). Crisp bottom border. Navigation links must be IBM Plex Sans, clean, legible.",
+    "forms": "Minimalist inputs, 1px border, clean top labels. Focus states must ring-2 in deep green.",
+    "icons": "Use lucide-react with thin stroke widths (1.5 or 1.25) to feel premium and subtle."
+  },
+  "media": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/38a6bd9b-0284-4724-964a-6cfb0f13e9ba/images/46606e80e4aa8d2b0b85cb1bf95a58e271fb17a50de6ccee35960a0d28a678bc.png",
+      "description": "Use in Hero section. Dark overlay max bg-black/40. Text on top must be white."
+    },
+    "abstract_accent": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/38a6bd9b-0284-4724-964a-6cfb0f13e9ba/images/4f66514858127a60c8c8955eb55c25d0c248d93d10c5b6680eec7bd42cf3828e.png",
+      "description": "Use for capability backgrounds or CTA banners where an elegant texture is needed."
+    },
+    "corporate_building_1": {
+      "url": "https://images.unsplash.com/photo-1585377411866-9a36320135d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBkaXN0cmljdCUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzU3MjA2NDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Use in Contact or About sections."
+    },
+    "corporate_building_2": {
+      "url": "https://images.unsplash.com/photo-1616330938331-e37839eab781?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxmaW5hbmNpYWwlMjBkaXN0cmljdCUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzU3MjA2NDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Use in Foreign Investor Advisory."
+    },
+    "professionals_meeting_1": {
+      "url": "https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHByb2Zlc3Npb25hbHMlMjBtZWV0aW5nfGVufDB8fHx8MTc3NTcyMDY0N3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Use in About Us or Capability sections."
+    },
+    "professionals_meeting_2": {
+      "url": "https://images.unsplash.com/photo-1758518726324-62bef7c815b0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHByb2Zlc3Npb25hbHMlMjBtZWV0aW5nfGVufDB8fHx8MTc3NTcyMDY0N3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Use in Contact or Advisory Services."
+    }
+  },
+  "pages_and_sections": [
+    {
+      "name": "Global Header",
+      "description": "White solid background. Text logo 'Mydia Capital' left aligned. Links: Capabilities, Loan Solutions, Investment Tools, Foreign Investor Advisory, About, Contact. Primary CTA button on the right."
+    },
+    {
+      "name": "Hero Section",
+      "description": "Image: hero_background. Headline: 'Institutional Power. Tailored Advisory.' Subheadline: 'Comprehensive wealth management and strategic capital solutions for high net-worth individuals and global enterprises.' White text over a dark gradient overlay to ensure readability."
+    },
+    {
+      "name": "Capabilities Overview",
+      "description": "Swiss grid layout. 1px solid borders dividing columns. Highlight core advisory and wealth management pillars."
+    },
+    {
+      "name": "Loan Solutions",
+      "description": "Bento or Swiss grid listing 7 types: Business Loans, Commercial Loans, Personal Loans, Real Estate Loans, Auto Loans, Auto Refinance, Fleet Financing. Flat design, crisp borders."
+    },
+    {
+      "name": "Investment Planning Tools",
+      "description": "Control Room grid. Dense and functional. Include interactive forms/placeholders for Loan Calculator, Affordability Calculator, and Planning Tools. Use Shadcn sliders, inputs, and clean labels."
+    },
+    {
+      "name": "Foreign Investor Advisory",
+      "description": "Specialized section. Visuals: corporate_building_2. Content structured around USA and Pakistan market expertise, cross-border capital flow, and trusted compliance."
+    },
+    {
+      "name": "Contact / How We Work",
+      "description": "Process timeline using 1px vertical borders. Minimalist Contact Form (Shadcn components) with deep green primary action button."
+    },
+    {
+      "name": "Global Footer",
+      "description": "Deep Green (#006341) background. White and very light gray text. Multi-column layout for links, institutional disclaimers, and corporate addresses."
+    }
+  ],
+  "accessibility_and_testing": {
+    "contrast": "Ensure APCA contrast ratios. White text must stand out on Deep Green.",
+    "testing": "All interactive elements, buttons, inputs, links MUST include a 'data-testid' attribute (e.g., data-testid='hero-cta-button', data-testid='loan-calculator-input')."
+  }
+}
