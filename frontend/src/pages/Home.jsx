@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useSite } from "@/context/SiteContext";
+import SEO, { SEO_CONFIG } from "@/components/SEO";
 import { 
   Building2, 
   TrendingUp, 
@@ -63,6 +64,7 @@ const Home = () => {
 
   return (
     <div data-testid="home-page">
+      <SEO {...SEO_CONFIG.home} />
       {/* Hero Section - Enhanced */}
       <section 
         className="relative min-h-[90vh] flex items-center"

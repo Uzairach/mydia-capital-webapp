@@ -1,5 +1,6 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteProvider } from "@/context/SiteContext";
@@ -16,6 +17,8 @@ import InvestmentTools from "@/pages/InvestmentTools";
 import ForeignInvestor from "@/pages/ForeignInvestor";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 
 // Admin Pages
 import AdminLogin from "@/pages/admin/AdminLogin";
@@ -56,6 +59,8 @@ const AppRouter = () => {
       <Route path="/foreign-investor" element={<PublicLayout><ForeignInvestor /></PublicLayout>} />
       <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
       <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
+      <Route path="/privacy" element={<PublicLayout><PrivacyPolicy /></PublicLayout>} />
+      <Route path="/terms" element={<PublicLayout><TermsOfService /></PublicLayout>} />
 
       {/* Admin Routes */}
       <Route path="/admin/login" element={<AdminLogin />} />
@@ -98,16 +103,18 @@ const AppRouter = () => {
 
 function App() {
   return (
-    <div className="App min-h-screen flex flex-col bg-[#F3F4F6]">
-      <BrowserRouter>
-        <AuthProvider>
-          <SiteProvider>
-            <AppRouter />
-            <Toaster position="top-right" richColors />
-          </SiteProvider>
-        </AuthProvider>
-      </BrowserRouter>
-    </div>
+    <HelmetProvider>
+      <div className="App min-h-screen flex flex-col bg-[#F3F4F6]">
+        <BrowserRouter>
+          <AuthProvider>
+            <SiteProvider>
+              <AppRouter />
+              <Toaster position="top-right" richColors />
+            </SiteProvider>
+          </AuthProvider>
+        </BrowserRouter>
+      </div>
+    </HelmetProvider>
   );
 }
 

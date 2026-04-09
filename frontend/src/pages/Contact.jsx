@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import SEO, { SEO_CONFIG } from "@/components/SEO";
 import { 
   MapPin, 
   Phone, 
@@ -112,6 +113,7 @@ const Contact = () => {
 
   return (
     <div data-testid="contact-page">
+      <SEO {...SEO_CONFIG.contact} />
       {/* Hero Section */}
       <section className="py-20 lg:py-28 bg-white border-b border-gray-200" data-testid="contact-hero">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -32,6 +32,10 @@ const Footer = () => {
       { name: "Affordability Calculator", href: "/investment-tools" },
       { name: "Planning Tools", href: "/investment-tools" },
     ],
+    legal: [
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
+    ],
   };
 
   return (
@@ -165,6 +169,26 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+            
+            {/* Legal Links */}
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/90 mb-4">
+                Legal
+              </h4>
+              <ul className="space-y-3">
+                {footerLinks.legal.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      to={link.href}
+                      className="text-white/60 hover:text-white text-sm transition-colors"
+                      data-testid={`footer-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -173,9 +197,20 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col lg:flex-row justify-between items-center space-y-6 lg:space-y-0">
-            <p className="text-white/50 text-xs">
-              © {currentYear} {companyName}. All rights reserved.
-            </p>
+            <div className="flex items-center gap-6">
+              <p className="text-white/50 text-xs">
+                © {currentYear} {companyName}. All rights reserved.
+              </p>
+              <div className="hidden sm:flex items-center gap-4 text-xs">
+                <Link to="/privacy" className="text-white/50 hover:text-white/80 transition-colors">
+                  Privacy
+                </Link>
+                <span className="text-white/30">|</span>
+                <Link to="/terms" className="text-white/50 hover:text-white/80 transition-colors">
+                  Terms
+                </Link>
+              </div>
+            </div>
             <p className="text-white/50 text-xs max-w-2xl text-center lg:text-right leading-relaxed">
               {disclaimer}
             </p>

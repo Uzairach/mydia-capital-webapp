@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import SEO, { SEO_CONFIG } from "@/components/SEO";
 import { 
   Building2, 
   TrendingUp, 
@@ -110,6 +111,7 @@ const Capabilities = () => {
 
   return (
     <div data-testid="capabilities-page">
+      <SEO {...SEO_CONFIG.capabilities} />
       {/* Hero Section */}
       <section className="py-20 lg:py-28 bg-white border-b border-gray-200" data-testid="capabilities-hero">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import SEO, { SEO_CONFIG } from "@/components/SEO";
 import { 
   Calculator, 
   DollarSign, 
@@ -110,6 +111,7 @@ const InvestmentTools = () => {
 
   return (
     <div data-testid="investment-tools-page">
+      <SEO {...SEO_CONFIG.investmentTools} />
       {/* Hero Section */}
       <section className="py-20 lg:py-28 bg-white border-b border-gray-200" data-testid="tools-hero">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -22,8 +22,6 @@ from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timezone, timedelta
-import resend
-
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -39,10 +37,22 @@ REFRESH_TOKEN_EXPIRE_DAYS = 7
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@mydiacapital.com')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'Admin123!')
 
-# Resend configuration
-resend.api_key = os.environ.get('RESEND_API_KEY', '')
-SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
+# ==================== MODULAR EMAIL CONFIGURATION ====================
+# Email notifications are OPTIONAL and can be enabled later
+# Currently disabled - all leads are saved to database and visible in admin panel
+# To enable: Set EMAIL_ENABLED=true and configure one of the providers below
+EMAIL_ENABLED = os.environ.get('EMAIL_ENABLED', 'false').lower() == 'true'
+EMAIL_PROVIDER = os.environ.get('EMAIL_PROVIDER', 'none')  # Options: 'resend', 'sendgrid', 'smtp', 'none'
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'noreply@mydiacapital.com')
 NOTIFICATION_EMAIL = os.environ.get('NOTIFICATION_EMAIL', 'info@mydiacapital.com')
+
+# Provider-specific settings (configure when ready)
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
+SENDGRID_API_KEY = os.environ.get('SENDGRID_API_KEY', '')
+SMTP_HOST = os.environ.get('SMTP_HOST', '')
+SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
+SMTP_USER = os.environ.get('SMTP_USER', '')
+SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
 
 # Create the main app
 app = FastAPI(title="Mydia Capital API")
@@ -641,7 +651,7 @@ async def get_public_content():
 
 @api_router.post("/contact", response_model=ContactForm)
 async def submit_contact_form(input: ContactFormCreate):
-    """Submit a contact form - saves to database and sends email notification"""
+    """Submit a contact form - saves to database and optionally sends email notification"""
     try:
         contact_dict = input.model_dump()
         contact_obj = ContactForm(**contact_dict)
@@ -649,77 +659,134 @@ async def submit_contact_form(input: ContactFormCreate):
         doc = contact_obj.model_dump()
         doc['created_at'] = doc['created_at'].isoformat()
         
+        # Always save to database - this is the primary storage
         await db.contacts.insert_one(doc)
+        logger.info(f"Contact form submitted and saved: {contact_obj.id}")
         
-        # Send email notification (non-blocking)
-        asyncio.create_task(send_contact_notification(contact_obj))
+        # Optionally send email notification (non-blocking, won't affect form submission)
+        if EMAIL_ENABLED:
+            asyncio.create_task(send_contact_notification(contact_obj))
+        else:
+            logger.info(f"Email notifications disabled - lead {contact_obj.id} saved to database only")
         
-        logger.info(f"Contact form submitted: {contact_obj.id}")
         return contact_obj
     except Exception as e:
         logger.error(f"Failed to submit contact form: {str(e)}")
         raise HTTPException(status_code=500, detail="Failed to submit contact form")
 
 
+# ==================== MODULAR EMAIL SERVICE ====================
 async def send_contact_notification(contact: ContactForm):
-    """Send email notification for new contact form submission"""
+    """
+    Modular email notification system - supports multiple providers
+    Configure via environment variables:
+    - EMAIL_ENABLED=true
+    - EMAIL_PROVIDER=resend|sendgrid|smtp
+    - Provider-specific credentials
+    """
+    if not EMAIL_ENABLED:
+        return None
+    
     try:
-        html_content = f"""
-        <html>
-        <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <div style="background-color: #006341; color: white; padding: 20px; text-align: center;">
-                <h1 style="margin: 0;">Mydia Capital</h1>
-                <p style="margin: 10px 0 0 0;">New Contact Form Submission</p>
-            </div>
-            <div style="padding: 20px; background-color: #f5f5f5;">
-                <h2 style="color: #006341;">Contact Details</h2>
-                <table style="width: 100%; border-collapse: collapse;">
-                    <tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Name:</strong></td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">{contact.name}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Email:</strong></td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">{contact.email}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Phone:</strong></td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">{contact.phone or 'Not provided'}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Subject:</strong></td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">{contact.subject}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Service Interest:</strong></td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">{contact.service_interest or 'General Inquiry'}</td>
-                    </tr>
-                </table>
-                <h3 style="color: #006341; margin-top: 20px;">Message:</h3>
-                <div style="background-color: white; padding: 15px; border: 1px solid #ddd;">
-                    {contact.message}
-                </div>
-                <p style="color: #666; font-size: 12px; margin-top: 20px;">
-                    Submitted on: {contact.created_at.strftime('%B %d, %Y at %I:%M %p UTC')}
-                </p>
-            </div>
-        </body>
-        </html>
-        """
+        html_content = generate_email_html(contact)
+        subject = f"New Contact Inquiry: {contact.subject}"
         
+        if EMAIL_PROVIDER == 'resend':
+            return await send_via_resend(subject, html_content)
+        elif EMAIL_PROVIDER == 'sendgrid':
+            return await send_via_sendgrid(subject, html_content)
+        elif EMAIL_PROVIDER == 'smtp':
+            return await send_via_smtp(subject, html_content)
+        else:
+            logger.warning(f"Unknown email provider: {EMAIL_PROVIDER}")
+            return None
+            
+    except Exception as e:
+        logger.error(f"Failed to send email notification: {str(e)}")
+        # Email failure should not affect the contact form submission
+        return None
+
+
+def generate_email_html(contact: ContactForm) -> str:
+    """Generate professional HTML email template"""
+    return f"""
+    <html>
+    <body style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 0; background-color: #f5f5f5;">
+        <div style="background-color: #006341; color: white; padding: 30px; text-align: center;">
+            <h1 style="margin: 0; font-size: 28px; font-weight: 500;">Mydia Capital</h1>
+            <p style="margin: 10px 0 0 0; font-size: 14px; opacity: 0.9;">New Contact Form Submission</p>
+        </div>
+        <div style="padding: 30px; background-color: white;">
+            <h2 style="color: #006341; font-size: 20px; margin-top: 0; border-bottom: 2px solid #006341; padding-bottom: 10px;">Contact Details</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <tr>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; width: 140px; color: #666;"><strong>Name:</strong></td>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #333;">{contact.name}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #666;"><strong>Email:</strong></td>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #333;"><a href="mailto:{contact.email}" style="color: #006341;">{contact.email}</a></td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #666;"><strong>Phone:</strong></td>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #333;">{contact.phone or 'Not provided'}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #666;"><strong>Subject:</strong></td>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #333;">{contact.subject}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #666;"><strong>Service Interest:</strong></td>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #333;">{contact.service_interest or 'General Inquiry'}</td>
+                </tr>
+            </table>
+            <h3 style="color: #006341; margin-top: 30px; font-size: 16px;">Message:</h3>
+            <div style="background-color: #f9f9f9; padding: 20px; border-left: 3px solid #006341; margin-top: 10px;">
+                {contact.message}
+            </div>
+            <p style="color: #999; font-size: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                Submitted on: {contact.created_at.strftime('%B %d, %Y at %I:%M %p UTC')}<br>
+                Lead ID: {contact.id}
+            </p>
+        </div>
+        <div style="background-color: #333; color: #999; padding: 20px; text-align: center; font-size: 12px;">
+            <p style="margin: 0;">This is an automated notification from Mydia Capital</p>
+            <p style="margin: 5px 0 0 0;">View all leads in the <a href="#" style="color: #006341;">Admin Dashboard</a></p>
+        </div>
+    </body>
+    </html>
+    """
+
+
+async def send_via_resend(subject: str, html_content: str):
+    """Send email via Resend API"""
+    try:
+        import resend
+        resend.api_key = RESEND_API_KEY
         params = {
             "from": SENDER_EMAIL,
             "to": [NOTIFICATION_EMAIL],
-            "subject": f"New Contact: {contact.subject}",
+            "subject": subject,
             "html": html_content
         }
-        
-        email_result = await asyncio.to_thread(resend.Emails.send, params)
-        logger.info(f"Email notification sent for contact {contact.id}")
-        return email_result
+        result = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Email sent via Resend")
+        return result
     except Exception as e:
-        logger.error(f"Failed to send email notification: {str(e)}")
+        logger.error(f"Resend error: {str(e)}")
         return None
+
+
+async def send_via_sendgrid(subject: str, html_content: str):
+    """Send email via SendGrid API - implement when needed"""
+    logger.warning("SendGrid integration not yet implemented")
+    return None
+
+
+async def send_via_smtp(subject: str, html_content: str):
+    """Send email via SMTP - implement when needed"""
+    logger.warning("SMTP integration not yet implemented")
+    return None
 
 
 # ==================== INCLUDE ROUTERS ====================

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import SEO, { SEO_CONFIG } from "@/components/SEO";
 import { 
   Globe,
   Building,
@@ -87,6 +88,7 @@ const ForeignInvestor = () => {
 
   return (
     <div data-testid="foreign-investor-page">
+      <SEO {...SEO_CONFIG.foreignInvestor} />
       {/* Hero Section */}
       <section 
         className="relative py-24 lg:py-32 bg-cover bg-center"
