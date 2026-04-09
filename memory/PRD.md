@@ -1,7 +1,7 @@
 # Mydia Capital - PRD & Implementation Log
 
 ## Original Problem Statement
-Build a large-scale, institutional-grade financial advisory website for Mydia Capital with secure admin panel, lead management dashboard, editable business settings, and enterprise-level UI refinements. Fidelity-style green (#006341) and white institutional theme.
+Build a large-scale, institutional-grade financial advisory website for Mydia Capital with secure admin panel, lead management dashboard, editable business settings, enterprise-level UI refinements, and deployment-ready structure. Fidelity-style green (#006341) and white institutional theme.
 
 ## User Personas
 1. **High Net-Worth Individuals** - Seeking capital solutions and wealth management guidance
@@ -10,41 +10,33 @@ Build a large-scale, institutional-grade financial advisory website for Mydia Ca
 4. **Foreign Investors** - International investors (USA/Pakistan) exploring cross-border opportunities
 5. **Admin Users** - Managing leads, settings, and site content
 
-## Core Requirements (Static)
-- Multi-page institutional financial advisory website
-- 7 pages: Home, Capabilities, Loan Solutions, Investment Tools, Foreign Investor Advisory, About, Contact
-- Fidelity-style green (#006341) + white institutional theme
-- Professional typography: Playfair Display (headings) + IBM Plex Sans (body)
-- Admin panel with JWT + Google OAuth authentication
-- Lead management with status tracking and notes
-- Editable business settings and site content
-- Legal disclaimer throughout
+## What's Been Implemented (December 2025 - Final Version)
 
-## What's Been Implemented (December 2025 - Updated)
-
-### Backend (FastAPI + MongoDB)
-- **Authentication System**: JWT + Google OAuth dual authentication
-- **Admin Seeding**: Auto-creates admin user on startup
-- **Lead Management APIs**: CRUD, status updates, notes, CSV export
-- **Business Settings APIs**: Company info, contact details, social links
-- **Site Content APIs**: Editable content for all major sections
-- **Contact Form API**: Stores submissions + email notification (Resend)
-- **Brute Force Protection**: Login attempt limiting
+### Public Website (9 Pages)
+- **Home** - Hero, capabilities, loan preview, process steps, CTAs
+- **Capabilities** - 6 core advisory services with features
+- **Loan Solutions** - 7 loan types with use cases and CTAs
+- **Investment Tools** - 3 functional calculators (Loan, Affordability, Planning)
+- **Foreign Investor Advisory** - USA & Pakistan markets guidance
+- **About** - Philosophy, values, approach
+- **Contact** - Professional form with database storage
+- **Privacy Policy** - Corporate privacy policy
+- **Terms of Service** - Professional terms and conditions
 
 ### Admin Panel Features
+- **Authentication**: JWT + Google OAuth dual authentication
 - **Dashboard**: Total/new/contacted/closed lead stats + recent inquiries
 - **Lead Management**: Search, filter by status, status updates, internal notes, CSV export, delete
 - **Business Settings**: Company name, phone, email, address, hours, footer text, legal disclaimer, social links
 - **Site Content Editor**: Hero text, about summary, loan summary, foreign investor summary, contact intro, footer, disclaimer
 - **Account Settings**: Password change functionality
 
-### Frontend (React + Tailwind + Shadcn/UI)
-- **Enhanced Institutional UI**: Premium Fidelity-style design
-- **Dynamic Content**: All pages pull from admin-editable content
-- **Public Pages**: Home, Capabilities, Loan Solutions, Investment Tools, Foreign Investor Advisory, About, Contact
-- **Admin Pages**: Login, Dashboard, Leads, Settings, Content
-- **Auth Context**: Secure authentication state management
-- **Site Context**: Dynamic settings and content provider
+### Technical Features
+- **SEO**: Meta tags on all pages, Open Graph tags, proper title hierarchy
+- **Modular Email System**: Configurable for Resend/SendGrid/SMTP (disabled by default)
+- **Database Storage**: All leads saved to MongoDB, visible in admin panel
+- **Dynamic Content**: All public pages pull from admin-editable content
+- **Responsive Design**: Mobile-optimized institutional layout
 
 ### Design System
 - Colors: Primary #006341 (deep green), Secondary #FFFFFF, Background #F3F4F6
@@ -55,7 +47,77 @@ Build a large-scale, institutional-grade financial advisory website for Mydia Ca
 ## Admin Credentials
 - Email: admin@mydiacapital.com
 - Password: Admin123!
-- Can be changed via /admin/settings or backend .env
+- Access: /admin/login (can be changed via admin settings or backend .env)
+
+## Environment Variables (Backend)
+
+```env
+# Database
+MONGO_URL=mongodb://localhost:27017
+DB_NAME=mydiacapital
+
+# Authentication
+JWT_SECRET=your_secret_key_here
+ADMIN_EMAIL=admin@mydiacapital.com
+ADMIN_PASSWORD=Admin123!
+
+# Email Configuration (OPTIONAL - Disabled by default)
+EMAIL_ENABLED=false
+EMAIL_PROVIDER=none
+SENDER_EMAIL=noreply@mydiacapital.com
+NOTIFICATION_EMAIL=info@mydiacapital.com
+
+# To enable email notifications, uncomment ONE of the following:
+
+# Option 1: Resend
+# EMAIL_ENABLED=true
+# EMAIL_PROVIDER=resend
+# RESEND_API_KEY=re_your_api_key_here
+
+# Option 2: SendGrid
+# EMAIL_ENABLED=true
+# EMAIL_PROVIDER=sendgrid
+# SENDGRID_API_KEY=your_sendgrid_api_key
+
+# Option 3: SMTP
+# EMAIL_ENABLED=true
+# EMAIL_PROVIDER=smtp
+# SMTP_HOST=smtp.gmail.com
+# SMTP_PORT=587
+# SMTP_USER=your_email@gmail.com
+# SMTP_PASSWORD=your_app_password
+```
+
+## Deployment Options
+
+### Option 1: Shared Hosting (Hostinger)
+- Frontend: Build static files with `cd frontend && yarn build`
+- Deploy `frontend/build` folder to shared hosting
+- Backend: Requires separate hosting (see VPS option)
+- Database: Use MongoDB Atlas (free tier available)
+
+### Option 2: VPS Deployment
+- Full stack deployment possible
+- Use Docker or PM2 for process management
+- Nginx for reverse proxy
+- MongoDB can be local or Atlas
+
+### Option 3: Emergent Platform
+- Current deployment method
+- Automatic scaling and management
+- GitHub integration available
+
+## GitHub Push Instructions
+1. Click "Push to GitHub" in Emergent interface
+2. Connect your GitHub account if not already connected
+3. Create new repository or select existing
+4. All code will be pushed with full history
+
+## Technical Stack
+- **Frontend**: React 19, Tailwind CSS, Shadcn/UI, React Router, react-helmet-async
+- **Backend**: FastAPI, MongoDB, PyJWT, bcrypt
+- **Authentication**: JWT + Emergent Google OAuth
+- **Email**: Modular system (Resend/SendGrid/SMTP ready)
 
 ## Prioritized Backlog
 
@@ -66,52 +128,25 @@ Build a large-scale, institutional-grade financial advisory website for Mydia Ca
 - [x] Business settings editor
 - [x] Site content editor
 - [x] Enhanced institutional UI
+- [x] Privacy Policy & Terms of Service
+- [x] SEO meta tags
+- [x] Modular email system (prepared for later)
 
 ### P1 (High Priority)
-- [ ] Resend API key for email notifications
-- [ ] SEO meta tags optimization
-- [ ] Cookie consent / privacy policy page
-- [ ] Analytics integration
+- [ ] Enable email notifications (add API key)
+- [ ] Analytics integration (Google Analytics)
+- [ ] Sitemap.xml generation
+- [ ] robots.txt configuration
 
 ### P2 (Nice to Have)
 - [ ] Blog/Insights section
 - [ ] Newsletter subscription
 - [ ] Advanced lead analytics
 - [ ] Multi-admin support with roles
+- [ ] A/B testing for hero content
 
-## Deployment Notes
-
-### For Shared Hosting (Hostinger)
-- Frontend can be built as static files: `yarn build`
-- Backend requires a VPS or separate hosting (Railway, Render, Heroku)
-- MongoDB can use MongoDB Atlas free tier
-
-### For VPS Deployment
-- Full stack can be deployed together
-- Use Docker or PM2 for process management
-- Nginx for reverse proxy
-
-### Environment Variables (Backend)
-```
-MONGO_URL=mongodb://localhost:27017
-DB_NAME=mydiacapital
-JWT_SECRET=your_secret_key
-ADMIN_EMAIL=admin@mydiacapital.com
-ADMIN_PASSWORD=Admin123!
-RESEND_API_KEY=re_your_key
-SENDER_EMAIL=onboarding@resend.dev
-NOTIFICATION_EMAIL=info@mydiacapital.com
-```
-
-## Technical Stack
-- Frontend: React 19, Tailwind CSS, Shadcn/UI, React Router
-- Backend: FastAPI, MongoDB, PyJWT, bcrypt, Resend
-- Authentication: JWT + Emergent Google OAuth
-- Deployment: Emergent Platform (current), portable to VPS/Hostinger
-
-## Next Tasks
-1. Obtain Resend API key to enable email notifications
-2. Add SEO meta tags for all pages
-3. Create Privacy Policy and Terms of Service pages
-4. Consider newsletter signup functionality
-5. Set up GitHub repository for version control
+## Next Steps
+1. Push code to GitHub for version control
+2. When ready, add email provider API key to enable notifications
+3. Set up custom domain
+4. Configure analytics
