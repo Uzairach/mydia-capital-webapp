@@ -1,12 +1,14 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/context/AuthContext";
+import { SiteProvider } from "@/context/SiteContext";
 
 // Layout
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
-// Pages
+// Public Pages
 import Home from "@/pages/Home";
 import Capabilities from "@/pages/Capabilities";
 import LoanSolutions from "@/pages/LoanSolutions";
@@ -15,24 +17,95 @@ import ForeignInvestor from "@/pages/ForeignInvestor";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 
+// Admin Pages
+import AdminLogin from "@/pages/admin/AdminLogin";
+import AuthCallback from "@/pages/admin/AuthCallback";
+import AdminDashboard from "@/pages/admin/AdminDashboard";
+import AdminLeads from "@/pages/admin/AdminLeads";
+import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminContent from "@/pages/admin/AdminContent";
+import ProtectedRoute from "@/components/admin/ProtectedRoute";
+
+// Layout wrapper for public pages
+const PublicLayout = ({ children }) => {
+  return (
+    <>
+      <Header />
+      <main className="flex-1">{children}</main>
+      <Footer />
+    </>
+  );
+};
+
+// Router component to handle session_id detection
+const AppRouter = () => {
+  const location = useLocation();
+  
+  // Check URL fragment for session_id synchronously during render
+  if (location.hash?.includes('session_id=')) {
+    return <AuthCallback />;
+  }
+
+  return (
+    <Routes>
+      {/* Public Routes */}
+      <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
+      <Route path="/capabilities" element={<PublicLayout><Capabilities /></PublicLayout>} />
+      <Route path="/loan-solutions" element={<PublicLayout><LoanSolutions /></PublicLayout>} />
+      <Route path="/investment-tools" element={<PublicLayout><InvestmentTools /></PublicLayout>} />
+      <Route path="/foreign-investor" element={<PublicLayout><ForeignInvestor /></PublicLayout>} />
+      <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
+      <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
+
+      {/* Admin Routes */}
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/auth-callback" element={<AuthCallback />} />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute requireAdmin>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/leads"
+        element={
+          <ProtectedRoute requireAdmin>
+            <AdminLeads />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/settings"
+        element={
+          <ProtectedRoute requireAdmin>
+            <AdminSettings />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/content"
+        element={
+          <ProtectedRoute requireAdmin>
+            <AdminContent />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
+  );
+};
+
 function App() {
   return (
     <div className="App min-h-screen flex flex-col bg-[#F3F4F6]">
       <BrowserRouter>
-        <Header />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/capabilities" element={<Capabilities />} />
-            <Route path="/loan-solutions" element={<LoanSolutions />} />
-            <Route path="/investment-tools" element={<InvestmentTools />} />
-            <Route path="/foreign-investor" element={<ForeignInvestor />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-        <Toaster position="top-right" />
+        <AuthProvider>
+          <SiteProvider>
+            <AppRouter />
+            <Toaster position="top-right" richColors />
+          </SiteProvider>
+        </AuthProvider>
       </BrowserRouter>
     </div>
   );
