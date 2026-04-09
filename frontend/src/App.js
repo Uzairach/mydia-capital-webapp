@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteProvider } from "@/context/SiteContext";
+import Analytics from "@/components/Analytics";
 
 // Layout
 import Header from "@/components/layout/Header";
@@ -104,10 +105,11 @@ const AppRouter = () => {
 function App() {
   return (
     <HelmetProvider>
-      <div className="App min-h-screen flex flex-col bg-[#F3F4F6]">
+      <div className="App min-h-screen flex flex-col bg-[#F8F9FA]">
         <BrowserRouter>
           <AuthProvider>
             <SiteProvider>
+              <Analytics />
               <AppRouter />
               <Toaster position="top-right" richColors />
             </SiteProvider>

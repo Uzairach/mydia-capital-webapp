@@ -5,18 +5,34 @@
 @tailwind utilities;
 
 :root {
+    /* Mydia Capital Brand Colors */
     --mydia-primary: #006341;
     --mydia-primary-hover: #004d33;
+    --mydia-primary-light: #007a50;
     --mydia-secondary: #FFFFFF;
-    --mydia-background: #F3F4F6;
+    --mydia-background: #F8F9FA;
     --mydia-surface: #FFFFFF;
-    --mydia-surface-alt: #F8F9FA;
+    --mydia-surface-alt: #F3F4F6;
     --mydia-text-main: #111827;
-    --mydia-text-muted: #4B5563;
+    --mydia-text-secondary: #374151;
+    --mydia-text-muted: #6B7280;
     --mydia-border: #E5E7EB;
-    --mydia-accent-gold: #D4AF37;
+    --mydia-border-light: #F3F4F6;
+    --mydia-accent-gold: #C9A227;
+    
+    /* Spacing Scale */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+    --space-5xl: 8rem;
 }
 
+/* Base Styles */
 body {
     margin: 0;
     font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
@@ -24,19 +40,83 @@ body {
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--mydia-background);
     color: var(--mydia-text-main);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
 }
 
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.font-heading {
     font-family: 'Playfair Display', Georgia, serif;
 }
 
-code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+.font-body {
+    font-family: 'IBM Plex Sans', sans-serif;
 }
 
+/* Enhanced text hierarchy */
+.text-display {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.text-headline {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.text-title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.text-subtitle {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.4;
+}
+
+.text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.7;
+}
+
+.text-body {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.text-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.text-caption {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+}
+
+/* Tracking for labels */
+.tracking-institutional {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+/* Shadcn/Tailwind Theme Variables */
 @layer base {
     :root {
-        --background: 210 20% 97%;
+        --background: 210 17% 98%;
         --foreground: 220 13% 9%;
         --card: 0 0% 100%;
         --card-foreground: 220 13% 9%;
@@ -44,18 +124,18 @@ code {
         --popover-foreground: 220 13% 9%;
         --primary: 154 100% 20%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 210 20% 96%;
+        --secondary: 210 17% 96%;
         --secondary-foreground: 220 13% 9%;
-        --muted: 210 20% 96%;
-        --muted-foreground: 215 14% 34%;
-        --accent: 44 69% 53%;
+        --muted: 210 17% 96%;
+        --muted-foreground: 215 14% 40%;
+        --accent: 44 69% 47%;
         --accent-foreground: 220 13% 9%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 100%;
         --border: 220 13% 91%;
         --input: 220 13% 91%;
         --ring: 154 100% 20%;
-        --radius: 0.125rem;
+        --radius: 0rem;
     }
 }
 
@@ -68,53 +148,10 @@ code {
     }
 }
 
-/* Institutional Typography */
-.font-heading {
-    font-family: 'Playfair Display', Georgia, serif;
-}
-
-.font-body {
-    font-family: 'IBM Plex Sans', sans-serif;
-}
-
-/* Swiss Grid Borders */
-.border-swiss {
-    border-color: var(--mydia-border);
-    border-width: 1px;
-}
-
-/* Primary Button */
-.btn-primary {
+/* Selection */
+::selection {
     background-color: var(--mydia-primary);
     color: white;
-    transition: background-color 0.2s ease;
-}
-
-.btn-primary:hover {
-    background-color: var(--mydia-primary-hover);
-}
-
-/* Section padding */
-.section-padding {
-    @apply py-16 md:py-24 lg:py-32;
-}
-
-/* Container */
-.container-main {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-/* Card styles - flat with border */
-.card-institutional {
-    background-color: var(--mydia-surface);
-    border: 1px solid var(--mydia-border);
-}
-
-/* Input focus states */
-input:focus, textarea:focus, select:focus {
-    outline: none;
-    ring: 2px;
-    ring-color: var(--mydia-primary);
 }
 
 /* Smooth scroll */
@@ -122,19 +159,123 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Calculator inputs */
+/* Focus states */
+*:focus-visible {
+    outline: 2px solid var(--mydia-primary);
+    outline-offset: 2px;
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: var(--mydia-primary);
+    color: white;
+    font-weight: 500;
+    padding: 0.875rem 2rem;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--mydia-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 99, 65, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--mydia-primary);
+    color: var(--mydia-primary);
+    font-weight: 500;
+    padding: 0.875rem 2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background-color: var(--mydia-primary);
+    color: white;
+}
+
+/* Card Styles */
+.card-institutional {
+    background-color: var(--mydia-surface);
+    border: 1px solid var(--mydia-border);
+    transition: all 0.25s ease;
+}
+
+.card-institutional:hover {
+    border-color: var(--mydia-primary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Service card hover effect */
+.service-card {
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    border-color: var(--mydia-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Section padding - responsive */
+.section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+    .section-padding {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .section-padding {
+        padding-top: 8rem;
+        padding-bottom: 8rem;
+    }
+}
+
+/* Container */
+.container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Input styles */
+input, textarea, select {
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
 .calculator-input {
     @apply w-full px-4 py-3 border border-gray-200 bg-white text-gray-900;
     font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.2s ease;
 }
 
 .calculator-input:focus {
     @apply ring-2 ring-[#006341] border-[#006341] outline-none;
 }
 
-/* Navigation link hover */
+/* Form styling */
+.form-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: var(--mydia-primary);
+    box-shadow: 0 0 0 3px rgba(0, 99, 65, 0.1);
+}
+
+/* Navigation */
 .nav-link {
     position: relative;
+    font-weight: 500;
 }
 
 .nav-link::after {
@@ -142,16 +283,154 @@ html {
     position: absolute;
     width: 0;
     height: 2px;
-    bottom: -2px;
+    bottom: -4px;
     left: 0;
     background-color: var(--mydia-primary);
-    transition: width 0.2s ease;
+    transition: width 0.25s ease;
 }
 
 .nav-link:hover::after {
     width: 100%;
 }
 
+/* Hero overlay */
+.hero-overlay {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Calculator result highlight */
+.calculator-result {
+    background: linear-gradient(135deg, #006341 0%, #004d33 100%);
+}
+
+/* Process step connector */
+.process-connector {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 48px;
+    background-color: var(--mydia-border);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stats counter animation */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-number {
+    animation: countUp 0.5s ease-out forwards;
+}
+
+/* Mobile menu animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.mobile-menu {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Grid patterns */
+.grid-pattern {
+    background-image: 
+        linear-gradient(to right, var(--mydia-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mydia-border) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+/* Trust badge styling */
+.trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 99, 65, 0.05);
+    border: 1px solid rgba(0, 99, 65, 0.1);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mydia-primary);
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--mydia-border), transparent);
+}
+
+/* Image hover zoom */
+.img-hover-zoom {
+    overflow: hidden;
+}
+
+.img-hover-zoom img {
+    transition: transform 0.5s ease;
+}
+
+.img-hover-zoom:hover img {
+    transform: scale(1.05);
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+    .mobile-full {
+        width: 100%;
+    }
+    
+    .mobile-stack {
+        flex-direction: column;
+    }
+    
+    .mobile-center {
+        text-align: center;
+    }
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Emergent wrapper fix */
 @layer base {
     [data-debug-wrapper="true"] {
         display: contents !important;
@@ -182,4 +461,23 @@ html {
         border-top-color: inherit;
         border-bottom-color: inherit;
     }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--mydia-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mydia-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mydia-text-muted);
 }
